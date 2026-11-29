@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     base_url: str
     api_url: str
     headless: bool = True
-    timeout: int = 10000
+    timeout: int = 15000
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -16,4 +16,4 @@ class Settings(BaseSettings):
     )
 
 
-settings = Settings()
+settings = Settings(headless=False)
