@@ -32,30 +32,6 @@ class TagsResponse(BaseModel):
     tags: list[str]
 
 
-"""
-{
-    "article": {
-        "slug": "TEst-97199",
-        "title": "TEst",
-        "description": "rhgbdg",
-        "body": "Zwhrez",
-        "tagList": [
-            "xntnfxhm"
-        ],
-        "createdAt": "2026-11-29T13:12:27.368Z",
-        "updatedAt": "2026-11-29T13:12:27.368Z",
-        "favorited": false,
-        "favoritesCount": 0,
-        "author": {
-            "username": "jora2000",
-            "bio": null,
-            "image": "https://conduit-api.bondaracademy.com/images/smiley-cyrus.jpeg",
-            "following": false
-        }
-    }
-}"""
-
-
 class Author(BaseModel):
     username: str
     bio: str | None
