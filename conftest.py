@@ -2,7 +2,10 @@ import allure
 import pytest
 from playwright.sync_api import Page
 
+from conduit_api.conduit_api import ConduitAPI
+from models.api_models import RegistrationResponse
 from utils.config import settings
+from utils.data_generator import generate_user
 
 
 @pytest.fixture(scope="session")
@@ -29,6 +32,18 @@ def page(page: Page):
     return page
 
 
+@pytest.fixture(scope="function")
+def logined_client():
+    user = generate_user()
+    client = ConduitAPI()
+    response = client.register_user(
+        email=user.email, username=user.username, password=user.password
+    )
+    assert response.status_code == 201
+    token = response.json()["user"]["token"]
+    return client, token
+
+
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     outcome = yield
@@ -45,3 +60,20 @@ def pytest_runtest_makereport(item, call):
                 )
             except Exception as e:
                 print(f"Failed to take screenshot: {e}")
+
+
+@pytest.fixture
+def conduit_client():
+    conduit_api = ConduitAPI()
+    yield conduit_api
+    conduit_api.client.close()
+
+
+@pytest.fixture
+def authorized_user(conduit_client):
+    gen_user = generate_user()
+    response = conduit_client.register_user(
+        email=gen_user.email, username=gen_user.username, password=gen_user.password
+    )
+    user = RegistrationResponse(**response.json())
+    return user
