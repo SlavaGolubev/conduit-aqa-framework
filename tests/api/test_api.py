@@ -17,8 +17,7 @@ def test_login(conduit_client):
     registration_response = conduit_client.register_user(
         email=test_user.email, username=test_user.username, password=test_user.password
     )
-    valid_reg_response = RegistrationResponse(**registration_response.json())
-    token = valid_reg_response.user.token
+    RegistrationResponse(**registration_response.json())
 
     login_response = conduit_client.login(email=test_user.email, password=test_user.password)
     valid_log_response = LoginResponse(**login_response.json())

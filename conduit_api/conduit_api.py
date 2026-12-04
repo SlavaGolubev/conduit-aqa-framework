@@ -3,66 +3,6 @@ from httpx import Client, Response
 
 from utils.config import settings
 
-"""
-{
-    "user": {
-        "id": 97199,
-        "email": "jorik@mail.ru",
-        "username": "jora2000",
-        "bio": null,
-        "image": "https://conduit-api.bondaracademy.com/images/smiley-cyrus.jpeg",
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjo5NzE5OX0sImlhdCI6MTc5NTk1NTE5NSwiZXhwIjoxODAxMTM5MTk1fQ.lmc4zQRmrl-msjlI6MUm1SRjm1XIpG0xQ-IFLQdtXJM"
-    }
-}
-
-{
-    "user": {
-        "email": "jorik@mail.ru",
-        "username": "jora2000",
-        "bio": null,
-        "image": "https://conduit-api.bondaracademy.com/images/smiley-cyrus.jpeg",
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjo5NzE5OX0sImlhdCI6MTc5NTk1NTI3OSwiZXhwIjoxODAxMTM5Mjc5fQ.MYe14Xb_Go0cqj8ZdTG0ZXuKHb-snCMkLyoGsPQ_OA8"
-    }
-}
-
-{
-    "tags": [
-        "Test",
-        "Git",
-        "Blog",
-        "YouTube",
-        "Coding",
-        "Value-Focused",
-        "Bondar Academy",
-        "GitHub",
-        "Slack",
-        "Zoom"
-    ]
-}
-
-{
-    "article": {
-        "slug": "TEst-97199",
-        "title": "TEst",
-        "description": "rhgbdg",
-        "body": "Zwhrez",
-        "tagList": [
-            "xntnfxhm"
-        ],
-        "createdAt": "2026-11-29T13:12:27.368Z",
-        "updatedAt": "2026-11-29T13:12:27.368Z",
-        "favorited": false,
-        "favoritesCount": 0,
-        "author": {
-            "username": "jora2000",
-            "bio": null,
-            "image": "https://conduit-api.bondaracademy.com/images/smiley-cyrus.jpeg",
-            "following": false
-        }
-    }
-}
-"""
-
 
 class ConduitAPI:
     USERS_ENDPOINT = "/users"
