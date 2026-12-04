@@ -16,4 +16,4 @@ class Settings(BaseSettings):
     )
 
 
-settings = Settings(headless=False)
+settings = Settings()
