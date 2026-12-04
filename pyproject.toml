@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "UI and API Test Automation Framework with Playwright and Pytest"
 readme = "README.md"
 requires-python = "==3.10.*"
-dependencies = []
+dependencies = [
+    "pydantic[email]>=2.14.4",
+]
 
 [dependency-groups]
 dev = [
@@ -28,6 +30,7 @@ addopts = [
     "-v",
     "--alluredir=allure-results",
     "--clean-alluredir",
+    "--basetemp=.pytest_tmp"
 ]
 # Регистрация кастомных маркеров, чтобы pytest не ругался ворнингами
 markers = [
