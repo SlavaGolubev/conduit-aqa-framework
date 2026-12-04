@@ -1,0 +1,12 @@
+services:
+  tests:
+    build: .
+    container_name: conduit-aqa-tests
+    environment:
+      - BASE_URL=https://bondaracademy.com
+      - API_URL=https://bondaracademy.com
+      - HEADLESS=True
+      - TIMEOUT=10000
+    volumes:
+      - ./allure-results:/app/allure-results
+    ipc: host
